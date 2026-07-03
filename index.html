@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شهد & أمير - معاً إلى الأبد</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=El+Messiri:wght@400;500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Hearts Container -->
+  <div id="hearts-container" class="hearts-container"></div>
+
+  <!-- Cursor Glow Follower -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- Background Music -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://assets.mixkit.co/music/preview/mixkit-piano-moment-978.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- 1. LOCK SCREEN (شاشة القفل الفاخرة) -->
+  <div id="lock-screen" class="lock-screen">
+    <!-- 3D Folding Curtains -->
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+    
+    <!-- Cinematic Starfield and Neon Glow background -->
+    <div class="lock-bg-glow"></div>
+    <div class="lock-particles" id="lock-particles"></div>
+    <div class="lock-shockwave" id="lock-shockwave"></div>
+    
+    <div class="lock-container" id="lock-container">
+      <div class="lock-decoration-hearts">
+        <i class="fa-solid fa-heart dec-heart h1"></i>
+        <i class="fa-solid fa-star dec-star s1"></i>
+        <i class="fa-solid fa-heart dec-heart h2"></i>
+      </div>
+      
+      <!-- Deluxe Padlock Animation Section -->
+      <div class="lock-box">
+        <div class="lock-glow-aura"></div>
+        <svg id="padlock-svg" viewBox="0 0 200 200" width="170" height="170">
+          <defs>
+            <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE07D" />
+              <stop offset="30%" stop-color="#F2C14E" />
+              <stop offset="70%" stop-color="#C59B27" />
+              <stop offset="100%" stop-color="#805F0F" />
+            </linearGradient>
+            <linearGradient id="glow-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="40%" stop-color="#FFF5D6" />
+              <stop offset="100%" stop-color="#FFE07D" />
+            </linearGradient>
+            <linearGradient id="rose-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF9EAF" />
+              <stop offset="50%" stop-color="#FF758C" />
+              <stop offset="100%" stop-color="#D9405B" />
+            </linearGradient>
+            <radialGradient id="ray-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFE07D" stop-opacity="1" />
+              <stop offset="30%" stop-color="#FF758C" stop-opacity="0.6" />
+              <stop offset="100%" stop-color="#050209" stop-opacity="0" />
+            </radialGradient>
+            <filter id="neon-glow-filter" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="6" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="light-ray-filter" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2" result="blur" />
+              <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="glow"/>
+              <feBlend in="SourceGraphic" in2="glow" mode="screen"/>
+            </filter>
+          </defs>
+          
+          <!-- Outer glowing circle -->
+          <circle id="padlock-glow-ring" cx="100" cy="100" r="88" fill="none" stroke="url(#gold-grad)" stroke-width="0.75" stroke-dasharray="12 6" opacity="0.35" />
+          
+          <!-- Padlock Shackle (القوس) -->
+          <path id="lock-shackle" d="M 72,85 L 72,50 C 72,26 128,26 128,50 L 128,85" fill="none" stroke="url(#gold-grad)" stroke-width="14" stroke-linecap="round" />
+          <path id="lock-shackle-inner" d="M 72,85 L 72,50 C 72,26 128,26 128,50 L 128,85" fill="none" stroke="rgba(255, 255, 255, 0.4)" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+          
+          <!-- Padlock Body Shadows & Outlines -->
+          <rect id="lock-body-glow" x="52" y="82" width="96" height="81" rx="22" fill="none" stroke="url(#rose-grad)" stroke-width="2.5" opacity="0.5" filter="url(#neon-glow-filter)" />
+          
+          <!-- Padlock Body -->
+          <rect id="lock-body" x="55" y="85" width="90" height="75" rx="20" fill="url(#gold-grad)" stroke="url(#glow-gold)" stroke-width="1.5" />
+          <rect id="lock-body-inset" x="61" y="91" width="78" height="63" rx="15" fill="none" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.2" />
+          
+          <!-- Decorative Heart Embossed on Body -->
+          <path id="lock-body-heart" d="M 100,126 C 94,118 85,123 85,131 C 85,139 100,148 100,148 C 100,148 115,139 115,131 C 115,123 106,118 100,126 Z" fill="none" stroke="rgba(255, 224, 125, 0.5)" stroke-width="2" />
+          
+          <!-- Keyhole (Heart Shaped) with glow elements -->
+          <g id="key-group">
+            <!-- Ray of light radiating from keyhole -->
+            <polygon id="keyhole-ray" points="100,108 5,200 195,200" fill="url(#ray-grad)" opacity="0" style="mix-blend-mode: screen; pointer-events: none;" />
+            
+            <path d="M 100,105 C 96.5,101.5 93,105 93,108.5 C 93,113 100,118.5 100,118.5 C 100,118.5 107,113 107,108.5 C 107,105 103.5,101.5 100,105 Z" fill="#08020e" stroke="url(#rose-grad)" stroke-width="1" />
+            <rect x="98.5" y="115" width="3" height="11" fill="#08020e" stroke="url(#rose-grad)" stroke-width="0.5" />
+          </g>
+          
+          <!-- Key (المفتاح الذهبي المطور) -->
+          <g id="padlock-key" transform="translate(100, 185)">
+            <circle cx="0" cy="0" r="14" fill="none" stroke="url(#gold-grad)" stroke-width="3" />
+            <circle cx="0" cy="0" r="14" fill="none" stroke="url(#rose-grad)" stroke-width="1" opacity="0.6" filter="url(#neon-glow-filter)" />
+            <!-- Inner heart in key loop -->
+            <path d="M 0,-5 C -2.5,-7.5 -6,-5 -6,-1.5 C -6,2 0,6.5 0,6.5 C 0,6.5 6,2 6,-1.5 C 6,-5 2.5,-7.5 0,-5 Z" fill="url(#gold-grad)" />
+            <line x1="0" y1="-14" x2="0" y2="-54" stroke="url(#gold-grad)" stroke-width="5.5" stroke-linecap="round" />
+            <!-- Teeth of the key -->
+            <path d="M 0,-54 L 12,-54 L 12,-46 L 0,-46" fill="url(#gold-grad)" />
+            <path d="M 0,-42 L 9,-42 L 9,-35 L 0,-35" fill="url(#gold-grad)" />
+          </g>
+          
+          <!-- S & H Glowing Letters (تظهر بتأثير قوي عند الفتح) -->
+          <g id="letters-sh" opacity="0">
+            <text x="73" y="125" font-family="'Playfair Display', serif" font-weight="bold" font-size="52" fill="url(#glow-gold)" filter="url(#neon-glow-filter)" text-anchor="middle">S</text>
+            <text x="100" y="118" font-family="'Playfair Display', serif" font-weight="bold" font-size="32" fill="url(#rose-grad)" filter="url(#neon-glow-filter)" text-anchor="middle">♥</text>
+            <text x="127" y="125" font-family="'Playfair Display', serif" font-weight="bold" font-size="52" fill="url(#glow-gold)" filter="url(#neon-glow-filter)" text-anchor="middle">A</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Instruction / Hint -->
+      <h2 class="lock-title">مساحة شهد وأمير الخاصة</h2>
+      <p class="lock-subtitle">الرجاء إدخال كلمة السر لفتح القفل وكشف القصة</p>
+
+      <!-- Password Input Form -->
+      <div class="password-box">
+        <div class="input-wrapper">
+          <i class="fa-solid fa-key input-icon"></i>
+          <input type="password" id="password-input" placeholder="كلمة السر (2004)..." autocomplete="off">
+          <button id="show-password-btn" class="show-password-btn" type="button">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+        <button id="unlock-btn" class="unlock-btn">
+          <span>افتح القفل</span>
+          <i class="fa-solid fa-lock icon-right"></i>
+        </button>
+        <p id="error-msg" class="error-msg"></p>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- 2. MAIN WEBSITE CONTENT (محتوى الموقع الرئيسي) -->
+  <div id="main-content" class="main-content">
+    
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="container header-container">
+        <div class="logo-wrapper">
+          <img src="assets/logo.svg" alt="شهد & أمير" class="main-logo">
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="container hero-container">
+        <div class="hero-badge" data-reveal>معاً إلى الأبد</div>
+        <h1 class="hero-title" data-reveal>شهد & أمير</h1>
+        <p class="hero-description" data-reveal>
+          كل قصة حب هي جميلة، ولكن قصتنا هي المفضلة لدي. هنا نوثق أجمل لحظاتنا وتفاصيلنا الصغيرة التي تجعل الحياة رائعة معكِ.
+        </p>
+
+        <!-- Love Anniversary Counter Card (عداد الحب والذكرى السنوية) -->
+        <div class="love-counter-card" data-reveal>
+          <div class="counter-card-glow"></div>
+          <h3 class="counter-card-title"><i class="fa-solid fa-heart animate-pulse"></i> رحلتنا مستمرة منذ...</h3>
+          <div class="counter-grid">
+            <div class="counter-item">
+              <span class="counter-value" id="count-years">00</span>
+              <span class="counter-label">سنة</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-value" id="count-days">00</span>
+              <span class="counter-label">يوم</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-value" id="count-hours">00</span>
+              <span class="counter-label">ساعة</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-value" id="count-minutes">00</span>
+              <span class="counter-label">دقيقة</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-value" id="count-seconds">00</span>
+              <span class="counter-label">ثانية</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-down-indicator" data-reveal>
+          <span>اسحب للأسفل لاستكشاف رحلتنا</span>
+          <i class="fa-solid fa-chevron-down animate-bounce"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROMANTIC QUOTES CAROUSEL -->
+    <section class="quotes-carousel-section">
+      <div class="container">
+        <div class="quotes-carousel-wrapper" data-reveal>
+          <div class="quote-card active" id="quote-0">
+            <i class="fa-solid fa-quote-right quote-icon"></i>
+            <p class="quote-text">"كنتِ ولا زلتِ وسوف تبقين دائماً، أجمل صدفة غيرت مجرى حياتي كلها."</p>
+            <span class="quote-author">ـ أمير لشهد</span>
+          </div>
+          <div class="quote-card" id="quote-1">
+            <i class="fa-solid fa-quote-right quote-icon"></i>
+            <p class="quote-text">"في عينيك أرى وطناً دافئاً يحميني من كل صقيع هذا العالم، يا كل كوني."</p>
+            <span class="quote-author">ـ شهد لأمير</span>
+          </div>
+          <div class="quote-card" id="quote-2">
+            <i class="fa-solid fa-quote-right quote-icon"></i>
+            <p class="quote-text">"الحب ليس فقط أن ننظر لبعضنا البعض، بل أن ننظر معاً في نفس الاتجاه لبناء مستقبلنا."</p>
+            <span class="quote-author">ـ شهد & أمير</span>
+          </div>
+          
+          <div class="carousel-dots" id="carousel-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORYLINE / CINEMATIC SCENARIO SECTION -->
+    <section class="timeline-section" id="story">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-subtitle">سيناريو الحب</span>
+          <h2 class="section-title">فصول من حكايتنا</h2>
+          <div class="title-divider">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <!-- Timeline Vertical Bar -->
+          <div class="timeline-line"></div>
+
+          <!-- Item 1: The Couple in Cafe -->
+          <div class="timeline-item" data-reveal="left">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-camera"></i>
+            </div>
+            <div class="timeline-card">
+              <div class="card-image-wrapper">
+                <img src="assets/images/photo1.jpg" alt="اللقاء الأول" class="timeline-img">
+                <div class="image-overlay">
+                  <button class="zoom-btn" onclick="openLightbox('assets/images/photo1.jpg', 'اللقاء الأول... الدفء والضحكات المشتركة')">
+                    <i class="fa-solid fa-expand"></i> تكبير الصورة
+                  </button>
+                </div>
+              </div>
+              <div class="card-content">
+                <div class="card-date"><i class="fa-solid fa-calendar-days"></i> الفصل الأول</div>
+                <h3 class="card-title">اللقاء الأول والدفء المشترك</h3>
+                <p class="card-text">
+                  تلك الضحكة العفوية والحديث الهادئ الذي امتد لساعات كأنه ثوانٍ معدودة. في هذا المكان، التقت نظراتنا لتعلن عن بداية أجمل الفصول وأكثرها دفئاً.
+                </p>
+                <div class="card-actions">
+                  <button class="love-react-btn" data-photo-id="1">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="react-text">تفاعل بالحب</span>
+                    <span class="react-count" id="react-count-1">0</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2: Shahd Portrait -->
+          <div class="timeline-item timeline-inverted" data-reveal="right">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div class="timeline-card">
+              <div class="card-image-wrapper">
+                <img src="assets/images/photo5.jpg" alt="الجمال والأناقة" class="timeline-img">
+                <div class="image-overlay">
+                  <button class="zoom-btn" onclick="openLightbox('assets/images/photo5.jpg', 'رقة الجمال والأناقة الهادئة لشهد')">
+                    <i class="fa-solid fa-expand"></i> تكبير الصورة
+                  </button>
+                </div>
+              </div>
+              <div class="card-content">
+                <div class="card-date"><i class="fa-solid fa-calendar-days"></i> الفصل الثاني</div>
+                <h3 class="card-title">رقة الجمال والأناقة الهادئة</h3>
+                <p class="card-text">
+                  تتجلى روعتكِ في أبسط التفاصيل، نظرة عينيكِ الهادئة وأناقتكِ الخالدة التي تخطف القلوب. أنتِ لستِ فقط حبيبتي، بل أنتِ كلي وجمال دنيتي بأسرها.
+                </p>
+                <div class="card-actions">
+                  <button class="love-react-btn" data-photo-id="2">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="react-text">تفاعل بالحب</span>
+                    <span class="react-count" id="react-count-2">0</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3: The Table & Latte Details -->
+          <div class="timeline-item" data-reveal="left">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-mug-hot"></i>
+            </div>
+            <div class="timeline-card">
+              <div class="card-image-wrapper">
+                <img src="assets/images/photo2.jpg" alt="التفاصيل الصغيرة" class="timeline-img">
+                <div class="image-overlay">
+                  <button class="zoom-btn" onclick="openLightbox('assets/images/photo2.jpg', 'التفاصيل الصغيرة... قهوة وجمعة دافئة')">
+                    <i class="fa-solid fa-expand"></i> تكبير الصورة
+                  </button>
+                </div>
+              </div>
+              <div class="card-content">
+                <div class="card-date"><i class="fa-solid fa-calendar-days"></i> الفصل الثالث</div>
+                <h3 class="card-title">عشق في أدق التفاصيل</h3>
+                <p class="card-text">
+                  حتى تفاصيل جلستنا البسيطة، كوب القهوة المثلجة بالكراميل وعلب المياه المشتركة تعني لنا الكثير. التفاصيل الصغيرة تصنع الذكريات الخالدة عندما نكون معاً.
+                </p>
+                <div class="card-actions">
+                  <button class="love-react-btn" data-photo-id="3">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="react-text">تفاعل بالحب</span>
+                    <span class="react-count" id="react-count-3">0</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4: Indomie Noodles -->
+          <div class="timeline-item timeline-inverted" data-reveal="right">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-bowl-food"></i>
+            </div>
+            <div class="timeline-card">
+              <div class="card-image-wrapper">
+                <img src="assets/images/photo4.jpg" alt="بساطة اللحظات" class="timeline-img">
+                <div class="image-overlay">
+                  <button class="zoom-btn" onclick="openLightbox('assets/images/photo4.jpg', 'بساطة اللحظات ولذة الأوقات المشتركة')">
+                    <i class="fa-solid fa-expand"></i> تكبير الصورة
+                  </button>
+                </div>
+              </div>
+              <div class="card-content">
+                <div class="card-date"><i class="fa-solid fa-calendar-days"></i> الفصل الرابع</div>
+                <h3 class="card-title">بساطة اللحظات ولذة المشاركة</h3>
+                <p class="card-text">
+                  حتى الوجبات البسيطة والسريعة تصبح كوليمة ملكية عندما نتقاسمها بحب وضحكات. البساطة معكِ هي جوهر السعادة، وكل لقمة نتشاركها تضيف نكهة جميلة لأيامنا.
+                </p>
+                <div class="card-actions">
+                  <button class="love-react-btn" data-photo-id="4">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="react-text">تفاعل بالحب</span>
+                    <span class="react-count" id="react-count-4">0</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5: Selfie 1 -->
+          <div class="timeline-item" data-reveal="left">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-camera-retro"></i>
+            </div>
+            <div class="timeline-card">
+              <div class="card-image-wrapper">
+                <img src="assets/images/photo6.jpg" alt="خطوة بخطوة معاً" class="timeline-img">
+                <div class="image-overlay">
+                  <button class="zoom-btn" onclick="openLightbox('assets/images/photo6.jpg', 'خطوة بخطوة معاً أمام بوابات المستقبل')">
+                    <i class="fa-solid fa-expand"></i> تكبير الصورة
+                  </button>
+                </div>
+              </div>
+              <div class="card-content">
+                <div class="card-date"><i class="fa-solid fa-calendar-days"></i> الفصل الخامس</div>
+                <h3 class="card-title">خطوة بخطوة معاً</h3>
+                <p class="card-text">
+                  أينما ذهبنا نقف متلاحمين نبتسم للمستقبل. كل مكان نمر به نترك فيه أثراً من حبنا ونخطو بثقة واعتزاز لأننا نكمل بعضنا البعض ونمضي يداً بيد.
+                </p>
+                <div class="card-actions">
+                  <button class="love-react-btn" data-photo-id="5">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="react-text">تفاعل بالحب</span>
+                    <span class="react-count" id="react-count-5">0</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6: Selfie 2 -->
+          <div class="timeline-item timeline-inverted" data-reveal="right">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-face-smile"></i>
+            </div>
+            <div class="timeline-card">
+              <div class="card-image-wrapper">
+                <img src="assets/images/photo7.jpg" alt="كل لحظة قصة" class="timeline-img">
+                <div class="image-overlay">
+                  <button class="zoom-btn" onclick="openLightbox('assets/images/photo7.jpg', 'كل زاوية معكِ هي حكاية جديدة وكل ضحكة هي عيد')">
+                    <i class="fa-solid fa-expand"></i> تكبير الصورة
+                  </button>
+                </div>
+              </div>
+              <div class="card-content">
+                <div class="card-date"><i class="fa-solid fa-calendar-days"></i> الفصل السادس</div>
+                <h3 class="card-title">كل لحظة معكِ هي قصة</h3>
+                <p class="card-text">
+                  التقاط الصور والضحكات العفوية يخلد روعة حكايتنا. أرى في عينيكِ مستقبلي وتملأين حياتي بالبهجة. كل ثانية نقضيها معاً تسجل كأروع الفصول في كتابنا.
+                </p>
+                <div class="card-actions">
+                  <button class="love-react-btn" data-photo-id="6">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="react-text">تفاعل بالحب</span>
+                    <span class="react-count" id="react-count-6">0</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 7: Thumbs Up Couple -->
+          <div class="timeline-item" data-reveal="left">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div class="timeline-card">
+              <div class="card-image-wrapper">
+                <img src="assets/images/photo3.jpg" alt="السعادة معا" class="timeline-img">
+                <div class="image-overlay">
+                  <button class="zoom-btn" onclick="openLightbox('assets/images/photo3.jpg', 'معاً وبكل حب نبتسم للمستقبل')">
+                    <i class="fa-solid fa-expand"></i> تكبير الصورة
+                  </button>
+                </div>
+              </div>
+              <div class="card-content">
+                <div class="card-date"><i class="fa-solid fa-calendar-days"></i> الفصل السابع</div>
+                <h3 class="card-title">السعادة الحقيقية والوفاء الأبدي</h3>
+                <p class="card-text">
+                  ابتسامتنا معاً هي الدليل الحقيقي على أن الحب هو الأمان والرفقة الطيبة. كل إشارة حب وكل تلميح رضا يؤكد أننا اخترنا الدرب الصحيح معاً إلى ما لا نهاية.
+                </p>
+                <div class="card-actions">
+                  <button class="love-react-btn" data-photo-id="7">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="react-text">تفاعل بالحب</span>
+                    <span class="react-count" id="react-count-7">0</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 8: Street Selfie Together -->
+          <div class="timeline-item timeline-inverted" data-reveal="right">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-street-view"></i>
+            </div>
+            <div class="timeline-card">
+              <div class="card-image-wrapper">
+                <img src="assets/images/photo8.jpg" alt="خطواتنا في دروب العمر" class="timeline-img">
+                <div class="image-overlay">
+                  <button class="zoom-btn" onclick="openLightbox('assets/images/photo8.jpg', 'خطواتنا معاً في دروب العمر... قصة لا تنتهي')">
+                    <i class="fa-solid fa-expand"></i> تكبير الصورة
+                  </button>
+                </div>
+              </div>
+              <div class="card-content">
+                <div class="card-date"><i class="fa-solid fa-calendar-days"></i> الفصل الثامن</div>
+                <h3 class="card-title">خطواتنا في دروب العمر</h3>
+                <p class="card-text">
+                  في كل شارع نمر به معاً، نكتب صفحة جديدة من حكايتنا. أنتِ رفيقتي في كل خطوة وكل درب، ومعكِ أشعر أن العالم كله حديقة ورد مفتوحة لنا وحدنا.
+                </p>
+                <div class="card-actions">
+                  <button class="love-react-btn" data-photo-id="8">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="react-text">تفاعل بالحب</span>
+                    <span class="react-count" id="react-count-8">0</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 9: Graduation Sash -->
+          <div class="timeline-item" data-reveal="left">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="timeline-card">
+              <div class="card-image-wrapper">
+                <img src="assets/images/photo9.jpg" alt="فرحة التخرج والنجاح" class="timeline-img">
+                <div class="image-overlay">
+                  <button class="zoom-btn" onclick="openLightbox('assets/images/photo9.jpg', 'فرحة التخرج والنجاح... إنجاز بطعم الحب')">
+                    <i class="fa-solid fa-expand"></i> تكبير الصورة
+                  </button>
+                </div>
+              </div>
+              <div class="card-content">
+                <div class="card-date"><i class="fa-solid fa-calendar-days"></i> الفصل التاسع</div>
+                <h3 class="card-title">فرحة التخرج والنجاح</h3>
+                <p class="card-text">
+                  "أمير عادل عيد عمر" — اسم مكتوب بخط ذهبي على وشاح التخرج، ونجاح مكتوب بخط الحب في قلوبنا. كل إنجاز نحققه معاً له طعم مختلف، طعم الفخر والسعادة المشتركة.
+                </p>
+                <div class="card-actions">
+                  <button class="love-react-btn" data-photo-id="9">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="react-text">تفاعل بالحب</span>
+                    <span class="react-count" id="react-count-9">0</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 10: Desserts & Drinks Date -->
+          <div class="timeline-item timeline-inverted" data-reveal="right">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-ice-cream"></i>
+            </div>
+            <div class="timeline-card">
+              <div class="card-image-wrapper">
+                <img src="assets/images/photo10.jpg" alt="حلاوة اللحظات" class="timeline-img">
+                <div class="image-overlay">
+                  <button class="zoom-btn" onclick="openLightbox('assets/images/photo10.jpg', 'حلاوة اللحظات والتفاصيل الصغيرة... وافل وعصير وكل الحب')">
+                    <i class="fa-solid fa-expand"></i> تكبير الصورة
+                  </button>
+                </div>
+              </div>
+              <div class="card-content">
+                <div class="card-date"><i class="fa-solid fa-calendar-days"></i> الفصل العاشر</div>
+                <h3 class="card-title">حلاوة اللحظات والتفاصيل الصغيرة</h3>
+                <p class="card-text">
+                  وافل بالشوكولاتة الساخنة وعصير فراولة مثلج وضحكات لا تنتهي. أحلى الأوقات هي تلك التي نقضيها في كافيه هادئ بعيداً عن صخب العالم، لا شيء يهم سوانا.
+                </p>
+                <div class="card-actions">
+                  <button class="love-react-btn" data-photo-id="10">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="react-text">تفاعل بالحب</span>
+                    <span class="react-count" id="react-count-10">0</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR LOVE ALBUM (ألبوم ذكرياتنا المشتركة) -->
+    <section class="love-album-section" id="album">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">ألبوم الذكريات</span>
+          <h2 class="section-title">معرض لحظاتنا الجميلة</h2>
+          <div class="title-divider">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+        </div>
+
+        <div class="album-filter-tabs" data-reveal>
+          <button class="album-filter-btn active" data-filter="all">الكل</button>
+          <button class="album-filter-btn" data-filter="together">لقاءاتنا</button>
+          <button class="album-filter-btn" data-filter="details">تفاصيلنا</button>
+          <button class="album-filter-btn" data-filter="moments">مناسباتنا</button>
+        </div>
+
+        <div class="album-grid" data-reveal>
+          <div class="album-item" data-category="together" onclick="openLightbox('assets/images/photo1.jpg', 'اللقاء الأول... الدفء والضحكات المشتركة')">
+            <img src="assets/images/photo1.jpg" alt="اللقاء الأول" loading="lazy">
+            <div class="album-item-overlay">
+              <div class="album-item-title">اللقاء الأول</div>
+              <div class="album-item-desc">الدفء والضحكات المشتركة</div>
+            </div>
+          </div>
+          <div class="album-item" data-category="details" onclick="openLightbox('assets/images/photo2.jpg', 'التفاصيل الصغيرة... قهوة وجمعة دافئة')">
+            <img src="assets/images/photo2.jpg" alt="تفاصيل صغيرة" loading="lazy">
+            <div class="album-item-overlay">
+              <div class="album-item-title">عشق التفاصيل</div>
+              <div class="album-item-desc">قهوة وجمعة دافئة</div>
+            </div>
+          </div>
+          <div class="album-item" data-category="together" onclick="openLightbox('assets/images/photo3.jpg', 'معاً وبكل حب نبتسم للمستقبل')">
+            <img src="assets/images/photo3.jpg" alt="السعادة معاً" loading="lazy">
+            <div class="album-item-overlay">
+              <div class="album-item-title">السعادة الحقيقية</div>
+              <div class="album-item-desc">نبتسم معاً للمستقبل</div>
+            </div>
+          </div>
+          <div class="album-item" data-category="details" onclick="openLightbox('assets/images/photo4.jpg', 'بساطة اللحظات ولذة الأوقات المشتركة')">
+            <img src="assets/images/photo4.jpg" alt="بساطة اللحظات" loading="lazy">
+            <div class="album-item-overlay">
+              <div class="album-item-title">بساطة اللحظات</div>
+              <div class="album-item-desc">لذة الأوقات المشتركة</div>
+            </div>
+          </div>
+          <div class="album-item" data-category="moments" onclick="openLightbox('assets/images/photo5.jpg', 'رقة الجمال والأناقة الهادئة لشهد')">
+            <img src="assets/images/photo5.jpg" alt="جمال شهد" loading="lazy">
+            <div class="album-item-overlay">
+              <div class="album-item-title">رقة الأناقة</div>
+              <div class="album-item-desc">جمال شهد الخالد</div>
+            </div>
+          </div>
+          <div class="album-item" data-category="together" onclick="openLightbox('assets/images/photo6.jpg', 'خطوة بخطوة معاً أمام بوابات المستقبل')">
+            <img src="assets/images/photo6.jpg" alt="خطوة بخطوة" loading="lazy">
+            <div class="album-item-overlay">
+              <div class="album-item-title">خطوة بخطوة</div>
+              <div class="album-item-desc">أمام بوابات المستقبل</div>
+            </div>
+          </div>
+          <div class="album-item" data-category="together" onclick="openLightbox('assets/images/photo7.jpg', 'كل زاوية معكِ هي حكاية جديدة وكل ضحكة هي عيد')">
+            <img src="assets/images/photo7.jpg" alt="كل لحظة قصة" loading="lazy">
+            <div class="album-item-overlay">
+              <div class="album-item-title">كل لحظة قصة</div>
+              <div class="album-item-desc">ضحكات وحكايات لا تنتهي</div>
+            </div>
+          </div>
+          <div class="album-item" data-category="together" onclick="openLightbox('assets/images/photo8.jpg', 'خطواتنا معاً في دروب العمر... قصة لا تنتهي')">
+            <img src="assets/images/photo8.jpg" alt="خطوات في دروب العمر" loading="lazy">
+            <div class="album-item-overlay">
+              <div class="album-item-title">دروب العمر</div>
+              <div class="album-item-desc">خطواتنا معاً لا تنتهي</div>
+            </div>
+          </div>
+          <div class="album-item" data-category="moments" onclick="openLightbox('assets/images/photo9.jpg', 'فرحة التخرج والنجاح... إنجاز بطعم الحب')">
+            <img src="assets/images/photo9.jpg" alt="فرحة التخرج" loading="lazy">
+            <div class="album-item-overlay">
+              <div class="album-item-title">فرحة التخرج</div>
+              <div class="album-item-desc">إنجاز بطعم الحب</div>
+            </div>
+          </div>
+          <div class="album-item" data-category="details" onclick="openLightbox('assets/images/photo10.jpg', 'حلاوة اللحظات والتفاصيل الصغيرة... وافل وعصير وكل الحب')">
+            <img src="assets/images/photo10.jpg" alt="حلاوة التفاصيل" loading="lazy">
+            <div class="album-item-overlay">
+              <div class="album-item-title">حلاوة التفاصيل</div>
+              <div class="album-item-desc">وافل وعصير وكل الحب</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUCKET LIST SECTION -->
+    <section class="bucket-list-section" id="bucket-list">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">خططنا المشتركة</span>
+          <h2 class="section-title">قائمة الأمنيات لرحلتنا</h2>
+          <div class="title-divider">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+        </div>
+
+        <div class="bucket-container" data-reveal>
+          <div class="bucket-progress-wrapper">
+            <div class="bucket-progress-label">
+              <span>نسبة تحقيق أحلامنا المشتركة</span>
+              <span id="bucket-progress-percent">0%</span>
+            </div>
+            <div class="bucket-progress-bar-bg">
+              <div class="bucket-progress-bar-fill" id="bucket-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="bucket-items-grid">
+            <div class="bucket-item-card">
+              <label class="bucket-checkbox-label">
+                <input type="checkbox" class="bucket-checkbox" data-bucket-id="1">
+                <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                <span class="bucket-text">مشاهدة شروق الشمس معاً 🌅</span>
+              </label>
+            </div>
+            <div class="bucket-item-card">
+              <label class="bucket-checkbox-label">
+                <input type="checkbox" class="bucket-checkbox" data-bucket-id="2">
+                <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                <span class="bucket-text">السفر إلى مدينة ساحلية جديدة 🌊</span>
+              </label>
+            </div>
+            <div class="bucket-item-card">
+              <label class="bucket-checkbox-label">
+                <input type="checkbox" class="bucket-checkbox" data-bucket-id="3">
+                <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                <span class="bucket-text">طهي وجبة عشاء مبتكرة معاً 🍝</span>
+              </label>
+            </div>
+            <div class="bucket-item-card">
+              <label class="bucket-checkbox-label">
+                <input type="checkbox" class="bucket-checkbox" data-bucket-id="4">
+                <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                <span class="bucket-text">حضور حفلة موسيقية هادئة 🎵</span>
+              </label>
+            </div>
+            <div class="bucket-item-card">
+              <label class="bucket-checkbox-label">
+                <input type="checkbox" class="bucket-checkbox" data-bucket-id="5">
+                <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                <span class="bucket-text">كتابة رسالة حب للمستقبل ✉️</span>
+              </label>
+            </div>
+            <div class="bucket-item-card">
+              <label class="bucket-checkbox-label">
+                <input type="checkbox" class="bucket-checkbox" data-bucket-id="6">
+                <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                <span class="bucket-text">مشاركة كوب قهوة في مطر خفيف ☕️</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROMANTIC LOVE MESSAGES BOARD (لوحة الرسائل و صندوق الذكريات) -->
+    <section class="messages-section" id="messages">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-subtitle">صندوق الذكريات</span>
+          <h2 class="section-title">اكتب لشريكك</h2>
+          <div class="title-divider">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+        </div>
+
+        <div class="messages-container">
+          <!-- Write Message Form -->
+          <div class="message-form-wrapper" data-reveal>
+            <h3 class="form-title">إرسال رسالة حب</h3>
+            <form id="love-message-form">
+              <div class="form-group">
+                <label for="sender-name">اسم المرسل:</label>
+                <select id="sender-name" class="form-input" required>
+                  <option value="" disabled selected>اختر اسمك...</option>
+                  <option value="أمير">أمير</option>
+                  <option value="شهد">شهد</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message-content">الرسالة:</label>
+                <textarea id="message-content" class="form-input text-area" placeholder="اكتب مشاعرك هنا لشريكك..." required></textarea>
+              </div>
+              <button type="submit" class="submit-msg-btn">
+                <span>احفظها في صندوق الذكريات</span>
+                <i class="fa-solid fa-paper-plane icon-right"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Messages Display Board -->
+          <div class="messages-board" data-reveal>
+            <h3 class="board-title">سجل المشاعر</h3>
+            <div id="messages-list" class="messages-list">
+              <!-- Dynamically populated or default cute messages if empty -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOVE GAME SECTION (لعبة الحب الاحترافية) -->
+    <section class="love-game-section" id="love-game">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">وقت المرح</span>
+          <h2 class="section-title">لعبة الحب 💕</h2>
+          <div class="title-divider">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <p class="game-intro-text">اختبروا حبكم واستمتعوا معاً بألعاب رومانسية ممتعة!</p>
+        </div>
+
+        <!-- Game Tabs Navigation -->
+        <div class="game-tabs-nav" data-reveal>
+          <button class="game-tab-btn active" data-game="compatibility">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>مقياس التوافق</span>
+          </button>
+          <button class="game-tab-btn" data-game="quiz">
+            <i class="fa-solid fa-brain"></i>
+            <span>اختبر حبيبك</span>
+          </button>
+          <button class="game-tab-btn" data-game="fortune">
+            <i class="fa-solid fa-cookie-bite"></i>
+            <span>بسكويت الحظ</span>
+          </button>
+          <button class="game-tab-btn" data-game="wheel">
+            <i class="fa-solid fa-circle-notch"></i>
+            <span>عجلة الحب</span>
+          </button>
+        </div>
+
+        <!-- ========== GAME 1: COMPATIBILITY METER ========== -->
+        <div class="game-panel active" id="game-compatibility">
+          <div class="game-card compatibility-card">
+            <div class="game-card-glow"></div>
+            <h3 class="game-title"><i class="fa-solid fa-fire"></i> مقياس التوافق بينكما</h3>
+            <p class="game-desc">أدخلا اسميكما واكتشفا نسبة التوافق بينكما!</p>
+            
+            <div class="compat-form">
+              <div class="compat-input-group">
+                <div class="compat-input-wrapper">
+                  <i class="fa-solid fa-mars"></i>
+                  <input type="text" id="compat-name1" placeholder="اسم الشريك الأول" value="أمير" class="compat-input">
+                </div>
+                <div class="compat-heart-divider">
+                  <i class="fa-solid fa-heart animate-pulse"></i>
+                </div>
+                <div class="compat-input-wrapper">
+                  <i class="fa-solid fa-venus"></i>
+                  <input type="text" id="compat-name2" placeholder="اسم الشريك الثاني" value="شهد" class="compat-input">
+                </div>
+              </div>
+              <button class="game-action-btn" id="compat-calc-btn">
+                <i class="fa-solid fa-calculator"></i>
+                <span>احسب التوافق</span>
+              </button>
+            </div>
+
+            <!-- Result Display -->
+            <div class="compat-result-area" id="compat-result-area">
+              <div class="compat-heart-container">
+                <div class="compat-big-heart" id="compat-big-heart">
+                  <i class="fa-solid fa-heart"></i>
+                  <span class="compat-percentage" id="compat-percentage">0%</span>
+                </div>
+                <div class="compat-ring" id="compat-ring">
+                  <svg viewBox="0 0 200 200">
+                    <circle class="ring-bg" cx="100" cy="100" r="90" />
+                    <circle class="ring-fill" id="ring-fill" cx="100" cy="100" r="90" />
+                  </svg>
+                </div>
+              </div>
+              <p class="compat-message" id="compat-message"></p>
+              <div class="compat-stars" id="compat-stars"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== GAME 2: LOVE QUIZ ========== -->
+        <div class="game-panel" id="game-quiz">
+          <div class="game-card quiz-card">
+            <div class="game-card-glow"></div>
+            <h3 class="game-title"><i class="fa-solid fa-question-circle"></i> اختبر معرفتك بشريكك</h3>
+            <p class="game-desc">أجب على الأسئلة لمعرفة مدى معرفتك بحبيبك!</p>
+            
+            <!-- Quiz Start Screen -->
+            <div class="quiz-start" id="quiz-start">
+              <div class="quiz-player-select">
+                <p>من سيجيب على الأسئلة؟</p>
+                <div class="quiz-player-btns">
+                  <button class="quiz-player-btn" data-player="أمير">
+                    <i class="fa-solid fa-crown"></i>
+                    <span>أمير</span>
+                  </button>
+                  <button class="quiz-player-btn" data-player="شهد">
+                    <i class="fa-solid fa-gem"></i>
+                    <span>شهد</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quiz Question Area -->
+            <div class="quiz-area" id="quiz-area" style="display:none;">
+              <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+              </div>
+              <div class="quiz-question-counter">
+                <span>السؤال</span>
+                <span id="quiz-current-q">1</span>
+                <span>من</span>
+                <span id="quiz-total-q">10</span>
+              </div>
+              <div class="quiz-question-card" id="quiz-question-card">
+                <p class="quiz-question-text" id="quiz-question-text"></p>
+                <div class="quiz-options" id="quiz-options"></div>
+              </div>
+            </div>
+
+            <!-- Quiz Result Screen -->
+            <div class="quiz-result" id="quiz-result" style="display:none;">
+              <div class="quiz-result-icon" id="quiz-result-icon"></div>
+              <h4 class="quiz-result-title" id="quiz-result-title"></h4>
+              <p class="quiz-result-score" id="quiz-result-score"></p>
+              <p class="quiz-result-msg" id="quiz-result-msg"></p>
+              <button class="game-action-btn" id="quiz-retry-btn">
+                <i class="fa-solid fa-redo"></i>
+                <span>أعد الاختبار</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== GAME 3: FORTUNE COOKIE ========== -->
+        <div class="game-panel" id="game-fortune">
+          <div class="game-card fortune-card">
+            <div class="game-card-glow"></div>
+            <h3 class="game-title"><i class="fa-solid fa-star"></i> بسكويت حظ الحب</h3>
+            <p class="game-desc">اكسر بسكويت الحظ واكتشف رسالة حبكما اليوم!</p>
+            
+            <div class="fortune-display">
+              <div class="fortune-cookie-wrapper" id="fortune-cookie-wrapper">
+                <!-- Cookie SVG -->
+                <div class="fortune-cookie" id="fortune-cookie">
+                  <div class="cookie-piece cookie-left">
+                    <svg viewBox="0 0 120 100" class="cookie-svg">
+                      <path d="M60 10 C30 10, 5 35, 5 60 C5 85, 25 95, 60 95" fill="url(#cookie-grad)" stroke="#b8860b" stroke-width="2"/>
+                      <defs>
+                        <linearGradient id="cookie-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#f5d080"/>
+                          <stop offset="50%" stop-color="#d4a344"/>
+                          <stop offset="100%" stop-color="#c49235"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                  <div class="cookie-piece cookie-right">
+                    <svg viewBox="0 0 120 100" class="cookie-svg">
+                      <path d="M60 10 C90 10, 115 35, 115 60 C115 85, 95 95, 60 95" fill="url(#cookie-grad2)" stroke="#b8860b" stroke-width="2"/>
+                      <defs>
+                        <linearGradient id="cookie-grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#e8c36a"/>
+                          <stop offset="50%" stop-color="#d4a344"/>
+                          <stop offset="100%" stop-color="#b8860b"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                  <div class="cookie-sparkle-container" id="cookie-sparkles"></div>
+                </div>
+                <p class="fortune-tap-hint"><i class="fa-solid fa-hand-pointer"></i> انقر لكسر البسكويت</p>
+              </div>
+
+              <div class="fortune-message-display" id="fortune-message-display" style="display:none;">
+                <div class="fortune-paper">
+                  <div class="fortune-paper-inner">
+                    <i class="fa-solid fa-quote-right fortune-quote-icon"></i>
+                    <p class="fortune-text" id="fortune-text"></p>
+                    <div class="fortune-lucky-number">
+                      <span>رقم الحظ: </span>
+                      <span id="fortune-lucky-num"></span>
+                    </div>
+                  </div>
+                </div>
+                <button class="game-action-btn fortune-again-btn" id="fortune-again-btn">
+                  <i class="fa-solid fa-cookie-bite"></i>
+                  <span>بسكويت آخر</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== GAME 4: LOVE WHEEL ========== -->
+        <div class="game-panel" id="game-wheel">
+          <div class="game-card wheel-card">
+            <div class="game-card-glow"></div>
+            <h3 class="game-title"><i class="fa-solid fa-compass"></i> عجلة الحب</h3>
+            <p class="game-desc">أدر العجلة واكتشف النشاط الرومانسي التالي لكما!</p>
+            
+            <div class="wheel-container">
+              <div class="wheel-wrapper">
+                <div class="wheel-pointer">
+                  <i class="fa-solid fa-caret-down"></i>
+                </div>
+                <canvas id="love-wheel-canvas" width="380" height="380"></canvas>
+                <div class="wheel-center-circle">
+                  <i class="fa-solid fa-heart"></i>
+                </div>
+              </div>
+              <button class="game-action-btn spin-btn" id="spin-wheel-btn">
+                <i class="fa-solid fa-rotate"></i>
+                <span>أدر العجلة</span>
+              </button>
+              <div class="wheel-result-display" id="wheel-result-display" style="display:none;">
+                <div class="wheel-result-content">
+                  <i class="fa-solid fa-gift wheel-result-icon"></i>
+                  <p class="wheel-result-text" id="wheel-result-text"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      <div class="container footer-content">
+        <img src="assets/logo.svg" alt="شهد & أمير" class="footer-logo">
+        <p class="footer-credit">تم تصميمه بكل الحب لشهد وأمير &copy; 2026</p>
+        <p class="footer-forever">Together Forever &bull; S & H</p>
+      </div>
+    </footer>
+
+    <!-- FLOATING CONTROLS (Floating Audio Player) -->
+    <div class="floating-controls">
+      <div class="music-player-widget">
+        <button id="music-toggle-btn" class="music-control-btn play" title="تشغيل/إيقاف الموسيقى">
+          <i id="music-icon" class="fa-solid fa-music"></i>
+        </button>
+        <div class="music-track-selector-wrapper">
+          <select id="music-track-select" class="music-track-select" title="اختر الموسيقى">
+            <option value="https://assets.mixkit.co/music/preview/mixkit-piano-moment-978.mp3">لحن البيانو المؤثر 🎹</option>
+            <option value="https://assets.mixkit.co/music/preview/mixkit-sun-and-sky-577.mp3">كمان سينمائي دافئ 🎻</option>
+            <option value="https://assets.mixkit.co/music/preview/mixkit-delicate-piano-40.mp3">بيانو رقيق كلاسيكي 💕</option>
+            <option value="https://assets.mixkit.co/music/preview/mixkit-forest-walk-371.mp3">جيتار رومانسي هادئ 🎸</option>
+          </select>
+        </div>
+        <div id="music-waves" class="music-waves">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LIGHTBOX GALLERY (شاشة عرض الصور المكبرة) -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" class="lightbox-content" src="" alt="">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <!-- Javascript File -->
+  <script src="script.js"></script>
+</body>
+</html>
